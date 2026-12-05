@@ -1,0 +1,8 @@
+services:
+  web:
+    build:
+      context: .
+      args:
+        APP_VERSION: ${APP_VERSION:-local}
+    ports:
+      - "127.0.0.1:8080:8080"
