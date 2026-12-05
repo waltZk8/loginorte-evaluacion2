@@ -1,6 +1,6 @@
 # Desarrollo de LogiNorte en equipo
 
-Cada integrante elige su tarea, crea una rama y abre un PR para que otra persona lo revise. Este reparto es una propuesta para cuatro estudiantes. Sustituyan los números por sus nombres al acordarlo.
+El equipo está formado por tres integrantes. Cada persona crea su rama y abre un PR para que otra lo revise. Sustituyan los números por sus nombres al acordar el reparto.
 
 ## Integrante 1 Contenido y presentación
 
@@ -15,7 +15,7 @@ Cada integrante elige su tarea, crea una rama y abre un PR para que otra persona
 
 **Verificación de un compañero.** Abrir la página, usar los enlaces y comprobar contacto, legibilidad y versión.
 
-## Integrante 2 Docker y ejecución
+## Integrante 2 Docker pruebas e integración continua
 
 1. Explica las dos etapas del Dockerfile.
 2. Ejecuta `docker compose up --build` con Docker Desktop iniciado.
@@ -29,22 +29,22 @@ Cada integrante elige su tarea, crea una rama y abre un PR para que otra persona
 
 **Verificación de un compañero.** Repetir desde una copia limpia y explicar por qué las herramientas de desarrollo quedan fuera de la imagen final.
 
-## Integrante 3 Calidad y flujo GitHub
+### Calidad y pruebas
 
 1. Lee el workflow de CI y las cinco pruebas de `tests/site.test.mjs`.
 2. Mejora las pruebas según los cambios del equipo.
 3. Ejecuta `npm run check` y revisa los resultados en Actions.
 4. En una rama de prueba provoca un error controlado y comprueba el check rojo.
-5. Con la persona propietaria, exige PR, una aprobación de otro integrante y ambos jobs de CI para main.
-6. Comprueba bloqueo, corrige el error y confirma el estado verde.
+5. Coordina con Integrante 3 la comprobación de que los checks fallidos bloquean el merge.
+6. Corrige el error y confirma el estado verde.
 
 **Resultado esperado.** CI corre en cada PR y un error bloquea su integración.
 
-**Entregables.** PR `feature/calidad`, enlaces de ejecuciones fallida y exitosa y evidencia de protección efectiva.
+**Entregables.** PR `feature/calidad`, enlaces de ejecuciones fallida y exitosa y comprobación del bloqueo junto a Integrante 3. Estos entregables complementan la validación de Docker.
 
 **Verificación de un compañero.** Intentar integrar el cambio fallido y observar el bloqueo. Comprobar que los checks realmente se ejecutaron.
 
-## Integrante 4 Publicación y demostración
+## Integrante 3 Publicación flujo GitHub y demostración
 
 1. Acuerda la plataforma gratuita y documenta sus límites.
 2. Configura ejecución del contenedor, puerto `PORT` y commit como `APP_VERSION` en la construcción.
@@ -53,12 +53,20 @@ Cada integrante elige su tarea, crea una rama y abre un PR para que otra persona
 5. Espera el despliegue y verifica HTTPS y versión esperada con reintentos limitados.
 6. Actualiza URL, diagrama y costo en el README.
 7. Ensaya un cambio visible con otra persona que apruebe el PR.
+8. Con la persona propietaria, gestiona los accesos del equipo y del profesor y resuelve el requisito del plan de GitHub para proteger main.
+9. Configura PR obligatorio, aprobación de otro integrante y los dos checks requeridos. Comprueba el bloqueo junto a Integrante 2.
 
-**Resultado esperado.** Un merge publica una versión identificable y el workflow comprueba el resultado.
+**Resultado esperado.** El flujo exige revisión y checks. Un merge publica una versión identificable y el workflow comprueba el resultado.
 
-**Entregables.** PR `feature/despliegue`, URL pública y enlace a ejecución exitosa.
+**Entregables.** PR `feature/despliegue`, URL pública, enlace a ejecución exitosa y evidencia de protección de main y accesos.
 
 **Verificación de un compañero.** Abrir desde otro dispositivo y comparar el identificador con el commit esperado.
+
+## Revisión cruzada y defensa
+
+Integrante 2 revisa el trabajo de Integrante 1. Integrante 3 revisa el de Integrante 2. Integrante 1 revisa el de Integrante 3. Cada persona debe poder explicar el Dockerfile y el pipeline completo, además de su aporte.
+
+Para el ensayo, Integrante 1 presenta empresa, página y cambio visible. Integrante 2 explica Docker y CI. Integrante 3 explica aprobación, merge, despliegue y verificación. Cronometren los cambios de expositor y las esperas del pipeline dentro del máximo de diez minutos.
 
 ## Antes de entregar
 

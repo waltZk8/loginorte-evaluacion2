@@ -1,6 +1,6 @@
 # LogiNorte
 
-Base de desarrollo para INFO8002, Evaluación 2. Landing corporativa con Docker y CI. Consulta [las tareas del equipo](docs/PLAN_EQUIPO.md).
+Base de desarrollo para INFO8002, Evaluación 2. Landing corporativa con Docker y CI. El equipo tiene tres integrantes. Consulta [las tareas del equipo](docs/PLAN_EQUIPO.md).
 
 ## Empezar
 
