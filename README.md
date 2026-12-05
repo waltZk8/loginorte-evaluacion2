@@ -106,9 +106,7 @@ Los tokens se guardan en GitHub Secrets. Eviten incluirlos en código, capturas 
 
 La Evaluación 1 trató la infraestructura y continuidad del ERP Windows de LogiNorte. Esta entrega publica la web corporativa. El equipo debe justificar la plataforma elegida por alcance, costo y tiempo.
 
-## Uso de inteligencia artificial
 
-Se utilizó IA generativa como apoyo para preparar la estructura inicial, el servidor, las pruebas, Docker, CI y la documentación. El equipo debe revisar el contenido, registrar sus aportes y comprender los componentes antes de presentarlos. Las verificaciones automáticas se consultan en Actions.
 
 ## Fechas
 
