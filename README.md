@@ -35,6 +35,8 @@ Ejecuta linter, construcción, cinco pruebas HTTP y auditoría de dependencias. 
 
 Cada integrante trabaja con su propia cuenta y aporta commits o PR propios. La protección de main debe exigir un PR, una aprobación de otro integrante y los dos jobs de CI.
 
+Al preparar esta base, GitHub indicó que la protección de ramas de este repositorio privado requiere GitHub Pro. Este requisito queda pendiente de resolver con la cuenta propietaria antes de la entrega.
+
 ## Producción local
 
 ```bash
