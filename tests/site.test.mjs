@@ -22,7 +22,7 @@ test('la portada publicada identifica a LogiNorte y contiene las secciones de la
   assert.match(response.headers.get('content-type'), /text\/html/);
   const html = await response.text();
   assert.match(html, /LogiNorte/);
-  for (const id of ['servicios', 'contacto', 'version']) {
+  for (const id of ['servicios', 'arquitectura', 'costos', 'calculadora', 'continuidad', 'contacto', 'version']) {
     assert.ok(html.includes(`id="${id}"`), `Falta la sección ${id}`);
   }
 });
