@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="LogiNorte. Proyecto académico de logística minera para INFO8002." />
-    <title>LogiNorte | Logística minera</title>
+    <meta name="description" content="LogiNorte. Propuesta de migración del ERP a AWS, caso 9 de INFO8002." />
+    <title>LogiNorte | Migración del ERP a AWS</title>
     <script type="module" src="/src/main.js"></script>
   </head>
   <body>
@@ -13,27 +13,99 @@
       <a class="brand" href="#inicio">LogiNorte<span>Logística minera</span></a>
       <nav aria-label="Navegación principal">
         <a href="#servicios">Servicios</a>
+        <a href="#arquitectura">Arquitectura</a>
+        <a href="#costos">Costos</a>
+        <a href="#continuidad">Continuidad</a>
         <a href="#contacto">Contacto</a>
       </nav>
     </header>
     <main id="contenido">
       <section id="inicio" class="hero" aria-labelledby="titulo">
-        <p class="eyebrow">Proyecto académico · INFO8002</p>
-        <h1 id="titulo">Logística para la operación minera.</h1>
-        <p class="intro">Coordinación de pedidos, inventario y despachos para acompañar la operación de LogiNorte.</p>
-        <a class="button" href="#servicios">Conocer los servicios</a>
+        <p class="eyebrow">INFO8002 · Caso 9 · Propuesta de migración</p>
+        <h1 id="titulo">El ERP de LogiNorte, migrado a AWS.</h1>
+        <p class="intro">Piloto en São Paulo para migrar el ERP Windows sin reescribirlo y ensayar la recuperación ante la caída de una zona.</p>
+        <a class="button" href="#costos">Calcular el costo anual</a>
+        <dl class="stats" aria-label="Requisitos del caso">
+          <div><dt>Usuarios internos</dt><dd>400</dd></div>
+          <div><dt>Operación</dt><dd>24/7</dd></div>
+          <div><dt>Disponibilidad meta</dt><dd>99,5 %</dd></div>
+          <div><dt>RTO / RPO</dt><dd>60 / 15 min</dd></div>
+          <div><dt>Presupuesto mensual</dt><dd>USD 3.500</dd></div>
+        </dl>
       </section>
+
       <section id="servicios" aria-labelledby="titulo-servicios">
         <h2 id="titulo-servicios">Servicios</h2>
-        <div class="services">
-          <article><h3>Pedidos</h3><p>Organización de los requerimientos de la operación.</p></article>
-          <article><h3>Inventario</h3><p>Información de existencias para coordinar el abastecimiento.</p></article>
+        <p class="lead">El ERP sostiene la operación diaria. Sus datos son confidenciales y deben conservarse en la migración.</p>
+        <div class="cards">
+          <article><h3>Pedidos</h3><p>Organización de los requerimientos de la operación minera.</p></article>
+          <article><h3>Inventario</h3><p>Existencias para coordinar el abastecimiento.</p></article>
           <article><h3>Despachos</h3><p>Coordinación de entregas y seguimiento de la operación.</p></article>
         </div>
       </section>
+
+      <section id="arquitectura" aria-labelledby="titulo-arquitectura">
+        <h2 id="titulo-arquitectura">Arquitectura propuesta</h2>
+        <p class="lead">Del usuario al ERP en una red privada. Monolito en VM para conservar el acoplamiento con Windows y SQL Server.</p>
+        <ol class="flow" aria-label="Recorrido de una solicitud">
+          <li>Sede</li>
+          <li>DNS corporativo</li>
+          <li>VPN IPsec</li>
+          <li>ERP en EC2</li>
+          <li>SQL Server</li>
+          <li>Respuesta a la sede</li>
+        </ol>
+        <div class="cards">
+          <article><h3>Región</h3><p>São Paulo (sa-east-1) con dos subredes privadas en zonas de disponibilidad distintas.</p></article>
+          <article><h3>Cómputo</h3><p>EC2 m6i.xlarge con 4 vCPU, 16 GiB y disco gp3 de 500 GB por VM.</p></article>
+          <article><h3>Servicios gestionados</h3><p>VPC, Site-to-Site VPN, S3 para respaldos, CloudWatch e IAM con MFA.</p></article>
+        </div>
+      </section>
+
+      <section id="costos" aria-labelledby="titulo-costos">
+        <h2 id="titulo-costos">Costos y presupuesto</h2>
+        <p class="lead">Cotizaciones de AWS Pricing Calculator. Elige una opción y los meses de peak para proyectar el costo anual.</p>
+        <div class="table-wrap">
+          <table>
+            <caption>Total mensual en USD</caption>
+            <thead><tr><th scope="col">Opción</th><th scope="col">Normal</th><th scope="col">Peak</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">A · Activa más réplica en otra zona</th><td>1.713,09</td><td>1.762,09</td></tr>
+              <tr><th scope="row">B · Una VM y restauración desde respaldo</th><td>924,99</td><td>969,99</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <form id="calculadora" class="calculator" aria-labelledby="titulo-calculadora">
+          <h3 id="titulo-calculadora">Proyección anual</h3>
+          <fieldset>
+            <legend>Opción</legend>
+            <label><input type="radio" name="opcion" value="A" checked /> Opción A</label>
+            <label><input type="radio" name="opcion" value="B" /> Opción B</label>
+          </fieldset>
+          <label for="meses-peak">Meses de peak: <strong id="meses-peak-valor">3 meses</strong></label>
+          <input id="meses-peak" type="range" min="0" max="12" step="1" value="3" />
+          <p class="result">Costo anual <output id="resultado-costo" for="meses-peak">USD 20.704,08</output></p>
+          <div class="meter" aria-hidden="true"><span id="barra-presupuesto"></span></div>
+          <p id="uso-presupuesto" class="note" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section id="continuidad" aria-labelledby="titulo-continuidad">
+        <h2 id="titulo-continuidad">Recuperación ante la caída de una zona</h2>
+        <p class="lead">Se mantiene un único nodo con escritura. Se mide el tiempo de recuperación y la pérdida de cambios.</p>
+        <ol class="steps">
+          <li>Aislar el nodo anterior</li>
+          <li>Aplicar logs recuperables</li>
+          <li>Promover la réplica</li>
+          <li>Actualizar el alias DNS</li>
+          <li>Validar un despacho</li>
+        </ol>
+      </section>
+
       <section id="contacto" class="contact" aria-labelledby="titulo-contacto">
         <h2 id="titulo-contacto">Contacto</h2>
-        <p>Proyecto académico. El equipo debe definir el canal de contacto antes de la entrega.</p>
+        <p>Proyecto académico de INFO8002, sección 303. Docente: Hector Cifuentes.</p>
+        <p>Equipo: Walter Olarte, Javier Flores y Alfredo Lobos.</p>
       </section>
     </main>
     <footer>

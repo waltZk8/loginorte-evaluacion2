@@ -1,6 +1,6 @@
 # LogiNorte
 
-Base de desarrollo para INFO8002, Evaluación 2. Landing corporativa con Docker y CI. El equipo tiene tres integrantes. Consulta [las tareas del equipo](docs/PLAN_EQUIPO.md).
+Base de desarrollo para INFO8002, Evaluación 2. Landing del caso 9 (migración del ERP de LogiNorte a AWS) con calculadora de costos, Docker, CI y despliegue en Vercel. El equipo tiene tres integrantes. Consulta [las tareas del equipo](docs/PLAN_EQUIPO.md) y [el guion de la demostración](docs/DEMO.md).
 
 ## Empezar
 
@@ -22,7 +22,7 @@ Abre la dirección que muestra Vite, normalmente `http://127.0.0.1:5173`.
 npm run check
 ```
 
-Ejecuta linter, construcción, cinco pruebas HTTP y auditoría de dependencias. Incluye `package-lock.json` en el commit cuando cambien dependencias.
+Ejecuta linter, construcción, diez pruebas (cinco de la calculadora y cinco HTTP) y auditoría de dependencias. Incluye `package-lock.json` en el commit cuando cambien dependencias.
 
 ## Trabajar en equipo
 
@@ -64,9 +64,13 @@ La primera etapa instala dependencias y construye la página. La etapa final cop
 | --- | --- |
 | index.html | Contenido de la landing |
 | src/main.js y src/styles.css | Versión visible, comportamiento y presentación |
+| src/costs.js | Cálculo de la proyección anual con las cotizaciones de la propuesta |
 | scripts/build.mjs | Construcción y generación de la versión |
 | lib/static-server.mjs y server.mjs | Servir los archivos de producción |
+| tests/costs.test.mjs | Cinco pruebas de la calculadora contra las cifras de la propuesta |
 | tests/site.test.mjs | Cinco pruebas HTTP de la versión construida |
+| vercel.json | Instalación, construcción y carpeta publicada en Vercel |
+| docs/DEMO.md | Guion y plan de contingencia de la demostración |
 | Dockerfile y compose.yaml | Contenedor y arranque local |
 | .github/workflows/ci.yml | Revisiones automáticas en PR y cambios de main/develop |
 | docs/PLAN_EQUIPO.md | Reparto sugerido, resultados y entregables |
@@ -83,17 +87,17 @@ flowchart LR
   E --> F[Integración en develop]
   F --> G[PR a main con CI y aprobación]
   G --> H[Merge en main]
-  H -. Por configurar .-> I[Despliegue automático]
-  I -. Por configurar .-> J[HTTPS y verificación de versión]
+  H --> I[Despliegue automático en Vercel]
+  I --> J[HTTPS y versión visible en el pie]
 ```
 
-Los jobs de CI son **Calidad y pruebas** y **Construcción Docker**. El segundo comprueba también que el usuario del contenedor difiere de root y que la versión servida coincide con el commit.
+Los jobs de CI son **Calidad y pruebas** y **Construcción Docker**. También se pueden lanzar a mano desde Actions → CI → Run workflow. El segundo comprueba también que el usuario del contenedor difiere de root y que la versión servida coincide con el commit.
 
 ## Pendientes para la entrega
 
 - Revisar contenido y diseño. Definir el canal de contacto, marcado como pendiente en la landing.
-- Configurar URL pública, CD y verificación posterior de la versión desplegada.
-- Guardar las credenciales del despliegue en GitHub Secrets.
+- Conectar el repositorio en Vercel (ver docs/DEMO.md) y anotar aquí la URL pública.
+- Definir un correo o canal de contacto si la pauta lo exige.
 - Verificar y activar la protección efectiva de main según el plan disponible de GitHub.
 - Incorporar compañeros y acceso de lectura para el profesor.
 - Registrar contribuciones individuales y ensayar la demostración.
