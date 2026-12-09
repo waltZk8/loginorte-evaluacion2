@@ -109,6 +109,14 @@ Después de cada merge en `main`, el workflow **Verificar producción** (`.githu
 
 La Evaluación 1 diseñó el ERP Windows de LogiNorte sobre EC2 en AWS. Esta entrega publica solo la web corporativa, que es estática y no necesita servidores propios. Vercel evita operar una máquina para un sitio de contenido y deja el costo en cero. Docker valida en cada PR que el mismo código se construye y arranca en un contenedor sin privilegios; el despliegue y el contenedor parten del mismo `npm run build`. Si la web fuera a AWS, el equivalente sería S3 con CloudFront. El ERP sigue siendo una carga interna accesible por VPN y no se expone a internet.
 
+Equivalencias si se llevara a AWS (guía de decisión del curso): el sitio estático iría en S3 con CloudFront; el contenedor de este repositorio correría en ECS Fargate detrás de un ALB, con la imagen en ECR. Ese camino cobra por hora (ALB, tareas Fargate, NAT) aunque no haya visitas, por eso no se justifica para una landing. El paso natural sería desplegar desde GitHub Actions con OIDC (credenciales temporales, sin llaves guardadas) y un `environment` con aprobación manual.
+
+### Mejoras previstas
+
+- Dependabot semanal para npm, Docker y GitHub Actions (`.github/dependabot.yml`); sus PR pasan por el mismo CI.
+- Escaneo de la imagen con Trivy en el CI, primero en modo informativo.
+- Etiquetar versiones (`v1.0.0`) además del commit visible en el pie de página.
+
 ### Configuración inicial (una sola vez)
 
 1. Vercel: importar `loginorte-evaluacion2` (ver docs/DEMO.md). `vercel.json` ya define instalación, build y carpeta publicada.
