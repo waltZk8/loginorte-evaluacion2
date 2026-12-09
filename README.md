@@ -100,7 +100,7 @@ Después de cada merge en `main`, el workflow **Verificar producción** (`.githu
 
 ## Producción
 
-- **URL pública:** _[completar con la URL que entrega Vercel, con formato https://…vercel.app]_
+- **URL pública:** https://loginorte-evaluacion2.vercel.app
 - **Plataforma:** Vercel, plan Hobby (gratuito). Cada merge en `main` publica en producción con HTTPS administrado.
 - **Versión visible:** el pie de la página y `/version.json` muestran el commit desplegado.
 - **Costo:** USD 0 al mes con los planes gratuitos de GitHub y Vercel. No se contrata infraestructura de pago.
@@ -117,7 +117,7 @@ La Evaluación 1 diseñó el ERP Windows de LogiNorte sobre EC2 en AWS. Esta ent
 
 ## Protección de main
 
-Settings → Rules → Rulesets → New branch ruleset, sobre la rama `main`:
+El ruleset **Proteger main** está activo sobre la rama por defecto (`main`). Para recrearlo: Settings → Rules → Rulesets → New branch ruleset:
 
 - Exigir pull request con **1 aprobación**.
 - Exigir los checks **Calidad y pruebas** y **Construcción Docker** (aparecen en el buscador después de haber corrido una vez).
@@ -130,9 +130,9 @@ Esta función requiere que el repositorio sea público o que la cuenta tenga pla
 
 > El correo `contacto@loginorte.example` de la landing usa un dominio reservado para ejemplos, porque LogiNorte es una empresa del caso de estudio. Cambiarlo si el equipo define otro canal.
 
-- [ ] Conectar el repositorio en Vercel y anotar la URL pública en la sección Producción.
+- [x] Conectar el repositorio en Vercel y anotar la URL pública en la sección Producción.
 - [ ] Crear el secreto `PROD_URL`.
-- [ ] Activar la regla de protección de `main` y comprobar que el push directo se rechaza.
+- [x] Activar la regla de protección de `main` (ruleset «Proteger main», activo, sin excepciones).
 - [ ] Un PR propio por integrante (ver Aportes del equipo).
 - [ ] Ensayar la demostración con cronómetro y guardar el enlace a una ejecución exitosa.
 
