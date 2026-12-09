@@ -1,0 +1,41 @@
+name: Verificar producción
+
+# Vercel publica por su cuenta cada merge en main (integración Git de Vercel).
+# Este workflow comprueba, después del merge, que la URL pública responde por HTTPS
+# y muestra el commit recién integrado. Si no lo hace, el job falla y se ve en rojo.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verificar-produccion
+  cancel-in-progress: true
+
+jobs:
+  verificar:
+    name: Producción responde con el commit nuevo
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+      - name: Comprobar que el secreto PROD_URL existe
+        env:
+          PROD_URL: ${{ secrets.PROD_URL }}
+        run: |
+          if [ -z "$PROD_URL" ]; then
+            echo "Falta el secreto PROD_URL (Settings > Secrets and variables > Actions)."
+            exit 1
+          fi
+      - name: Esperar y verificar HTTPS y versión en producción
+        env:
+          PROD_URL: ${{ secrets.PROD_URL }}
+          VERIFY_ATTEMPTS: '36'   # 36 intentos x 10 s = 6 min como máximo
+          VERIFY_DELAY_MS: '10000'
+        run: node scripts/verify-deploy.mjs "$PROD_URL" "$GITHUB_SHA"

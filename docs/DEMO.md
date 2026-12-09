@@ -6,7 +6,11 @@ Duración objetivo: menos de 10 minutos. Hay tres oportunidades en clase. Si alg
 
 - [ ] `main` y `develop` con CI en verde en la pestaña Actions.
 - [ ] Proyecto conectado en Vercel con despliegue de `main` funcionando (ver "Configurar Vercel").
+- [ ] Secreto `PROD_URL` creado y una ejecución verde del workflow **Verificar producción**.
+- [ ] Regla de protección de `main` activa. Prueba rápida: `git push origin main` desde una copia local debe ser rechazado.
+- [ ] **No integrar el PR fantasma antes de la clase.** Su cambio visible se aprueba e integra en vivo. Si `main` cambió después de abrirlo, actualizar su rama y esperar el CI en verde.
 - [ ] PR fantasma abierto (`demo/pr-fantasma`) con CI en verde.
+- [ ] URL de producción abierta en ventana de incógnito: debe cargar sin pedir inicio de sesión.
 - [ ] Docker Desktop iniciado en el computador de la demo y la imagen construida una vez (`docker compose build`) para que la caché acelere la clase.
 - [ ] Pestañas abiertas: repositorio, PR fantasma, Actions, URL de Vercel y terminal en la carpeta del proyecto.
 
@@ -47,16 +51,17 @@ docker compose exec web id
 npm run check
 ```
 
-Corre linter, construcción, 10 pruebas (5 de la calculadora y 5 HTTP) y auditoría de dependencias.
+Corre linter, construcción, 14 pruebas (5 de la calculadora, 5 HTTP y 4 del verificador) y auditoría de dependencias.
 
 ### 4. PR fantasma y pipeline (Integrante 3, unos 4 minutos)
 
 - Abrir el PR fantasma. Mostrar el diff: un cambio visible en la portada.
-- Mostrar los dos checks: **Calidad y pruebas** y **Construcción Docker**. Entrar a uno y mostrar las 10 pruebas en verde.
+- Mostrar los dos checks: **Calidad y pruebas** y **Construcción Docker**. Entrar a uno y mostrar las 14 pruebas en verde.
 - Para correr el pipeline en vivo: en el PR, Checks → Re-run all jobs. También se puede usar Actions → CI → Run workflow.
 - Abrir la vista previa de Vercel del PR y mostrar el cambio.
-- Otro integrante aprueba el PR. Merge a `develop` y después PR de `develop` a `main` con merge.
-- Esperar el despliegue de Vercel y comprobar en producción que el pie muestra el nuevo commit.
+- Otro integrante aprueba el PR. Quien aprueba no es quien abrió el cambio. El merge lo aprieta la persona dueña del repositorio con "Create a merge commit" (Vercel puede bloquear el despliegue según el autor del commit). Merge a `develop` y después PR de `develop` a `main` con el mismo procedimiento.
+- Mostrar en Actions el workflow **Verificar producción** corriendo: reintenta hasta que `/version.json` muestra el commit del merge, y termina en verde.
+- Comprobar en la URL pública que el pie muestra el nuevo commit y que el cambio de la portada es visible.
 
 ## Si algo falla
 
@@ -66,4 +71,7 @@ Corre linter, construcción, 10 pruebas (5 de la calculadora y 5 HTTP) y auditor
 | Falla "Construcción Docker" | Correr `docker build -t loginorte .` en local y leer el error. |
 | El CI no aparece en el PR | Revisar que el PR apunte a `develop` o `main`. Usar Actions → CI → Run workflow. |
 | Vercel no actualiza | Revisar Deployments en Vercel. Usar Redeploy sobre el último commit de `main`. |
+| Falla "Verificar producción" | Abrir el log: indica si la URL no responde, responde con otro HTTP o muestra una versión anterior. Si Vercel ya terminó, relanzar con Actions → Verificar producción → Run workflow. Si falta el secreto, crear `PROD_URL`. |
+| La URL pide iniciar sesión en Vercel | Settings → Deployment Protection en Vercel: desactivar la protección para producción. |
+| La plataforma externa cae | Mostrar el enlace a una ejecución anterior exitosa de **CI** y de **Verificar producción**, y la captura de producción. |
 | Docker Desktop no inicia | Mostrar el job "Construcción Docker" de Actions, que construye y levanta la misma imagen. |
