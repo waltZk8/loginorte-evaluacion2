@@ -128,6 +128,8 @@ Esta función requiere que el repositorio sea público o que la cuenta tenga pla
 
 ## Pendientes para la entrega
 
+> El correo `contacto@loginorte.example` de la landing usa un dominio reservado para ejemplos, porque LogiNorte es una empresa del caso de estudio. Cambiarlo si el equipo define otro canal.
+
 - [ ] Conectar el repositorio en Vercel y anotar la URL pública en la sección Producción.
 - [ ] Crear el secreto `PROD_URL`.
 - [ ] Activar la regla de protección de `main` y comprobar que el push directo se rechaza.

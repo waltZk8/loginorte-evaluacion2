@@ -59,7 +59,7 @@ Corre linter, construcción, 14 pruebas (5 de la calculadora, 5 HTTP y 4 del ver
 - Mostrar los dos checks: **Calidad y pruebas** y **Construcción Docker**. Entrar a uno y mostrar las 14 pruebas en verde.
 - Para correr el pipeline en vivo: en el PR, Checks → Re-run all jobs. También se puede usar Actions → CI → Run workflow.
 - Abrir la vista previa de Vercel del PR y mostrar el cambio.
-- Otro integrante aprueba el PR. Quien aprueba no es quien abrió el cambio. El merge lo aprieta la persona dueña del repositorio con "Create a merge commit" (Vercel puede bloquear el despliegue según el autor del commit). Merge a `develop` y después PR de `develop` a `main` con el mismo procedimiento.
+- Otro integrante aprueba el PR. Quien aprueba no es quien abrió el cambio. El merge lo aprieta la persona dueña del repositorio con "Create a merge commit" (Vercel puede bloquear el despliegue según el autor del commit). El PR fantasma apunta directamente a `main`, como pide la pauta (PR de la rama de desarrollo hacia `main`), así que el merge es uno solo y dispara el despliegue.
 - Mostrar en Actions el workflow **Verificar producción** corriendo: reintenta hasta que `/version.json` muestra el commit del merge, y termina en verde.
 - Comprobar en la URL pública que el pie muestra el nuevo commit y que el cambio de la portada es visible.
 
