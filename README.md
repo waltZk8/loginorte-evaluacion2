@@ -22,7 +22,7 @@ Abre la dirección que muestra Vite, normalmente `http://127.0.0.1:5173`.
 npm run check
 ```
 
-Ejecuta linter, construcción, diez pruebas (cinco de la calculadora y cinco HTTP) y auditoría de dependencias. Incluye `package-lock.json` en el commit cuando cambien dependencias.
+Ejecuta linter, construcción, catorce pruebas (cinco de la calculadora, cinco HTTP y cuatro del verificador de despliegue) y auditoría de dependencias. Incluye `package-lock.json` en el commit cuando cambien dependencias.
 
 ## Trabajar en equipo
 
@@ -33,9 +33,7 @@ Ejecuta linter, construcción, diez pruebas (cinco de la calculadora y cinco HTT
 5. Abre un PR hacia develop y pide la revisión de otro integrante.
 6. Integra la versión revisada de develop hacia main mediante PR.
 
-Cada integrante trabaja con su propia cuenta y aporta commits o PR propios. La protección de main debe exigir un PR, una aprobación de otro integrante y los dos jobs de CI.
-
-Al preparar esta base, GitHub indicó que la protección de ramas de este repositorio privado requiere GitHub Pro. Este requisito queda pendiente de resolver con la cuenta propietaria antes de la entrega.
+Cada integrante trabaja con su propia cuenta y aporta commits o PR propios. La protección de main exige un PR, una aprobación de otro integrante y los dos jobs de CI (ver [Protección de main](#protección-de-main)).
 
 ## Producción local
 
@@ -73,6 +71,9 @@ La primera etapa instala dependencias y construye la página. La etapa final cop
 | docs/DEMO.md | Guion y plan de contingencia de la demostración |
 | Dockerfile y compose.yaml | Contenedor y arranque local |
 | .github/workflows/ci.yml | Revisiones automáticas en PR y cambios de main/develop |
+| .github/workflows/deploy.yml | Verifica HTTPS y el commit en producción después de cada merge en main |
+| scripts/verify-deploy.mjs | Script del verificador, con reintentos y límite de espera |
+| tests/verify-deploy.test.mjs | Cuatro pruebas del verificador contra un servidor local |
 | docs/PLAN_EQUIPO.md | Reparto sugerido, resultados y entregables |
 
 ## Pipeline
@@ -88,21 +89,75 @@ flowchart LR
   F --> G[PR a main con CI y aprobación]
   G --> H[Merge en main]
   H --> I[Despliegue automático en Vercel]
+  H --> K[Workflow Verificar producción]
   I --> J[HTTPS y versión visible en el pie]
+  K -->|reintenta hasta ver el commit| J
 ```
 
 Los jobs de CI son **Calidad y pruebas** y **Construcción Docker**. También se pueden lanzar a mano desde Actions → CI → Run workflow. El segundo comprueba también que el usuario del contenedor difiere de root y que la versión servida coincide con el commit.
 
+Después de cada merge en `main`, el workflow **Verificar producción** (`.github/workflows/deploy.yml`) consulta la URL pública, exige HTTPS y espera hasta 6 minutos a que `/version.json` muestre el mismo commit que GitHub. Si no aparece, falla en rojo. La URL se guarda en el secreto `PROD_URL`.
+
+## Producción
+
+- **URL pública:** _[completar con la URL que entrega Vercel, con formato https://…vercel.app]_
+- **Plataforma:** Vercel, plan Hobby (gratuito). Cada merge en `main` publica en producción con HTTPS administrado.
+- **Versión visible:** el pie de la página y `/version.json` muestran el commit desplegado.
+- **Costo:** USD 0 al mes con los planes gratuitos de GitHub y Vercel. No se contrata infraestructura de pago.
+
+### Por qué Vercel si el proyecto usa Docker
+
+La Evaluación 1 diseñó el ERP Windows de LogiNorte sobre EC2 en AWS. Esta entrega publica solo la web corporativa, que es estática y no necesita servidores propios. Vercel evita operar una máquina para un sitio de contenido y deja el costo en cero. Docker valida en cada PR que el mismo código se construye y arranca en un contenedor sin privilegios; el despliegue y el contenedor parten del mismo `npm run build`. Si la web fuera a AWS, el equivalente sería S3 con CloudFront. El ERP sigue siendo una carga interna accesible por VPN y no se expone a internet.
+
+### Configuración inicial (una sola vez)
+
+1. Vercel: importar `loginorte-evaluacion2` (ver docs/DEMO.md). `vercel.json` ya define instalación, build y carpeta publicada.
+2. Comprobar en una ventana de incógnito que la URL abre sin pedir inicio de sesión. Si lo pide, desactivar la protección de despliegues en Vercel (Settings → Deployment Protection) para producción.
+3. GitHub: Settings → Secrets and variables → Actions → New repository secret, con nombre `PROD_URL` y valor la URL pública sin barra final.
+
+## Protección de main
+
+Settings → Rules → Rulesets → New branch ruleset, sobre la rama `main`:
+
+- Exigir pull request con **1 aprobación**.
+- Exigir los checks **Calidad y pruebas** y **Construcción Docker** (aparecen en el buscador después de haber corrido una vez).
+- Bloquear force-push y borrado.
+- Sin excepciones para administradores: así el propietario tampoco puede saltarse la regla.
+
+Esta función requiere que el repositorio sea público o que la cuenta tenga plan de pago. Este repositorio no contiene secretos: los tokens viven en GitHub Secrets. Para comprobar la regla, intenten `git push origin main` desde una copia local: GitHub debe rechazarlo.
+
 ## Pendientes para la entrega
 
-- Revisar contenido y diseño. Definir el canal de contacto, marcado como pendiente en la landing.
-- Conectar el repositorio en Vercel (ver docs/DEMO.md) y anotar aquí la URL pública.
-- Definir un correo o canal de contacto si la pauta lo exige.
-- Verificar y activar la protección efectiva de main según el plan disponible de GitHub.
-- Incorporar compañeros y acceso de lectura para el profesor.
-- Registrar contribuciones individuales y ensayar la demostración.
+> El correo `contacto@loginorte.example` de la landing usa un dominio reservado para ejemplos, porque LogiNorte es una empresa del caso de estudio. Cambiarlo si el equipo define otro canal.
+
+- [ ] Conectar el repositorio en Vercel y anotar la URL pública en la sección Producción.
+- [ ] Crear el secreto `PROD_URL`.
+- [ ] Activar la regla de protección de `main` y comprobar que el push directo se rechaza.
+- [ ] Un PR propio por integrante (ver Aportes del equipo).
+- [ ] Ensayar la demostración con cronómetro y guardar el enlace a una ejecución exitosa.
 
 El resultado de cada ejecución se consulta en Actions. La presencia del workflow por sí sola no acredita que haya pasado.
+
+## Aportes del equipo
+
+| Integrante | Área | Evidencia |
+| --- | --- | --- |
+| Walter Olarte | Base del repositorio, Vercel y accesos | Commits y PR del historial |
+| Javier Flores | Revisión y merge de PR | PR revisados en el historial |
+| Alfredo Lobos | _[completar]_ | _[completar con el enlace a su PR]_ |
+
+Cada integrante debe tener al menos un commit o PR propio. El historial de Git es la fuente: `git shortlog -sn --all`.
+
+## Declaración de uso de inteligencia artificial
+
+- **Herramienta:** Claude (Anthropic).
+- **Uso:** apoyo para estructurar el repositorio, escribir la landing, la calculadora de costos, las pruebas, el Dockerfile, los workflows de CI y de verificación, y redactar la documentación.
+- **Qué se verificó:**
+  - `npm run check` (linter, build, pruebas y auditoría) pasa en local.
+  - Las ejecuciones de CI en GitHub Actions terminan en verde en los PR y en `main`.
+  - Las cifras de la calculadora coinciden con las cotizaciones de la Evaluación 1 (USD 20.704,08 anuales para la opción A con 3 meses de peak).
+  - El contenedor se probó en un computador del equipo con `docker compose up --build`.
+- **Responsabilidad:** el código generado se revisa en equipo y cada integrante explica el pipeline y el Dockerfile en la demostración.
 
 ## Seguridad y coherencia con Evaluación 1
 
