@@ -18,11 +18,13 @@
           <span class="brand-text">LogiNorte<small>Logística minera</small></span>
         </a>
         <nav aria-label="Navegación principal">
+          <a href="#beneficios">Beneficios</a>
           <a href="#servicios">Servicios</a>
           <a href="#arquitectura">Arquitectura</a>
           <a href="#costos">Costos</a>
           <a href="#continuidad">Continuidad</a>
-          <a href="#contacto">Contacto</a>
+          <a href="#riesgos">Riesgos</a>
+          <a href="#decision">Decisión</a>
         </nav>
       </div>
     </header>
@@ -30,12 +32,12 @@
     <main id="contenido">
       <section id="inicio" class="hero" aria-labelledby="titulo">
         <div class="hero-copy">
-          <p class="pill">Caso 9 de INFO8002 · Demo en vivo</p>
+          <p class="pill">Propuesta para la gerencia de LogiNorte · Demo en vivo</p>
           <h1 id="titulo">El ERP de LogiNorte, migrado a AWS.</h1>
-          <p class="intro">Piloto en São Paulo para migrar el ERP Windows sin reescribirlo y ensayar la recuperación ante la caída de una zona.</p>
+          <p class="intro">Llevamos su ERP Windows a AWS sin reescribirlo, con una recuperación ensayada y un costo que usa menos de la mitad del presupuesto mensual.</p>
           <div class="actions">
-            <a class="button" href="#costos">Calcular el costo anual</a>
-            <a class="button ghost" href="#arquitectura">Ver la arquitectura</a>
+            <a class="button" href="#beneficios">Ver los beneficios</a>
+            <a class="button ghost" href="#decision">Qué le pedimos</a>
           </div>
         </div>
 
@@ -67,39 +69,202 @@
         <div><dt>Presupuesto mensual</dt><dd>USD 3.500</dd></div>
       </dl>
 
+      <section id="beneficios" class="section" aria-labelledby="titulo-beneficios">
+        <h2 id="titulo-beneficios">Por qué conviene a LogiNorte</h2>
+        <p class="lead">Cuatro razones, cada una con la cifra que la respalda. Todas salen de la propuesta técnica y de las cotizaciones de AWS Pricing Calculator.</p>
+        <div class="benefits">
+          <article class="benefit reveal">
+            <svg class="viz" viewBox="0 0 240 128" role="img" aria-label="El mismo ERP se traslada de la sede a AWS sin cambios">
+              <rect class="b-box" x="8" y="22" width="84" height="66" rx="12" /><text x="50" y="112" text-anchor="middle">Hoy</text>
+              <rect class="b-box aws" x="148" y="22" width="84" height="66" rx="12" /><text x="190" y="112" text-anchor="middle">AWS</text>
+              <path class="b-line" d="M96 55H144" />
+              <g class="moving-erp"><rect x="14" y="36" width="72" height="38" rx="8" /><text x="50" y="52" text-anchor="middle">ERP</text><text x="50" y="66" text-anchor="middle" class="s">+ SQL</text></g>
+            </svg>
+            <h3>No se reescribe el ERP</h3>
+            <p>El ERP y su base de datos pasan tal como son a una máquina virtual. Se conserva lo que ya funciona y se evita el riesgo de rehacerlo.</p>
+            <ul class="proof"><li>Monolito en VM</li><li>Windows y SQL Server intactos</li></ul>
+          </article>
+          <article class="benefit reveal">
+            <svg class="viz" viewBox="0 0 240 128" role="img" aria-label="El costo mensual usa 48,9 por ciento del presupuesto">
+              <circle class="ring-bg" cx="52" cy="62" r="38" />
+              <circle class="ring-fg" cx="52" cy="62" r="38" pathLength="100" />
+              <text x="52" y="69" text-anchor="middle" class="big">49 %</text>
+              <text x="102" y="56" class="s2">USD 1.713,09</text>
+              <text x="102" y="74" class="s">de USD 3.500 al mes</text>
+            </svg>
+            <h3>Usa menos de la mitad del presupuesto</h3>
+            <p>La opción recomendada cuesta USD 1.713,09 al mes y USD 1.762,09 en peak. Sobran USD 1.786,91 al mes para crecer o absorber imprevistos.</p>
+            <ul class="proof"><li>USD 20.704,08 al año</li><li>49,3 % de USD 42.000</li></ul>
+          </article>
+          <article class="benefit reveal">
+            <svg class="viz" viewBox="0 0 240 128" role="img" aria-label="Si una zona cae, la otra toma el servicio">
+              <rect class="zA" x="10" y="20" width="100" height="62" rx="12" /><text x="60" y="56" text-anchor="middle">Zona a</text>
+              <rect class="zB" x="130" y="20" width="100" height="62" rx="12" /><text x="180" y="56" text-anchor="middle">Zona b</text>
+              <text x="120" y="112" text-anchor="middle" class="s">Meta de recuperación: 60 min</text>
+            </svg>
+            <h3>Si una zona cae, el ERP sigue</h3>
+            <p>Una réplica lista en otra zona de disponibilidad toma el servicio con un procedimiento de cinco pasos que se ensaya antes de producción.</p>
+            <ul class="proof"><li>RTO 60 min</li><li>RPO 15 min</li><li>Meta 99,5 %</li></ul>
+          </article>
+          <article class="benefit reveal">
+            <svg class="viz" viewBox="0 0 240 128" role="img" aria-label="Los datos viajan cifrados por un túnel privado hacia AWS">
+              <rect class="b-box" x="8" y="26" width="64" height="52" rx="12" /><text x="40" y="57" text-anchor="middle">Sede</text>
+              <rect class="b-box aws" x="168" y="26" width="64" height="52" rx="12" /><text x="200" y="57" text-anchor="middle">AWS</text>
+              <path class="tunnel" d="M76 52H164" />
+              <g class="lock2"><rect x="108" y="44" width="24" height="18" rx="4" /><path d="M113 44v-5a7 7 0 0 1 14 0v5" /></g>
+              <text x="120" y="112" text-anchor="middle" class="s">VPN IPsec · sin exponer a internet</text>
+            </svg>
+            <h3>Datos confidenciales protegidos</h3>
+            <p>Pedidos, inventario y despachos viajan por un túnel cifrado y se guardan en discos cifrados. Cada persona accede con MFA y solo a lo que necesita.</p>
+            <ul class="proof"><li>VPN IPsec</li><li>MFA y roles</li><li>EBS y S3 cifrados</li></ul>
+          </article>
+        </div>
+      </section>
+
       <section id="servicios" class="section" aria-labelledby="titulo-servicios">
         <h2 id="titulo-servicios">Servicios</h2>
-        <p class="lead">El ERP sostiene la operación diaria. Sus datos son confidenciales y deben conservarse en la migración.</p>
+        <p class="lead">El ERP sostiene la operación diaria de la faena y sus datos son confidenciales. La migración cambia dónde corre, no lo que sus equipos usan. Prueba cada módulo: son ejemplos ilustrativos, no datos reales de LogiNorte.</p>
+        <ul class="keep" aria-label="Lo que se conserva en la migración">
+          <li>El ERP no se reescribe</li>
+          <li>Los datos se conservan y se concilian antes del corte</li>
+          <li>Cuentas y datos de empleados con acceso restringido</li>
+        </ul>
+        <div class="sim-bar">
+          <button type="button" id="simular-pedido" class="button dark">Ver un pedido recorrer los tres módulos</button>
+          <p id="simular-estado" class="sim-status" aria-live="polite">Pulsa el botón y mira cómo un pedido pasa de un módulo al siguiente.</p>
+        </div>
         <div class="service-grid">
-          <article class="reveal">
+          <article class="svc reveal">
             <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4h6l1 2h3v14H5V6h3Z" /><path d="M9 12h6M9 16h4" /></svg></span>
             <h3>Pedidos</h3>
             <p>Organización de los requerimientos de la operación minera.</p>
+            <dl class="svc-facts">
+              <div><dt>Qué hace</dt><dd>Registra cada requerimiento y lo lleva de recibido a listo para despachar.</dd></div>
+              <div class="gain"><dt>Con la migración</dt><dd>Sus datos son confidenciales: llegan solo por la VPN y quedan en discos cifrados.</dd></div>
+            </dl>
+            <div class="mini" id="pedido-ticket">
+              <ol class="stages" aria-label="Etapas del pedido">
+                <li class="stage">Recibido</li>
+                <li class="stage">Aprobado</li>
+                <li class="stage">Listo para despachar</li>
+              </ol>
+              <div class="stage-actions">
+                <button type="button" data-order-stage="0">Recibir</button>
+                <button type="button" data-order-stage="1">Aprobar</button>
+                <button type="button" data-order-stage="2">Preparar</button>
+              </div>
+              <p id="pedido-estado" class="mini-status" aria-live="polite"></p>
+            </div>
           </article>
-          <article class="reveal">
+          <article class="svc reveal">
             <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 8 9-4 9 4-9 4Z" /><path d="M3 8v8l9 4 9-4V8M12 12v8" /></svg></span>
             <h3>Inventario</h3>
             <p>Existencias para coordinar el abastecimiento.</p>
+            <dl class="svc-facts">
+              <div><dt>Qué hace</dt><dd>Muestra cuánto hay de cada ítem y avisa cuando conviene reponer.</dd></div>
+              <div class="gain"><dt>Con la migración</dt><dd>Las existencias se restauran en AWS y se comparan con el origen antes de cambiar de sistema.</dd></div>
+            </dl>
+            <div class="mini">
+              <ul id="inventario-lista" class="stock-list"></ul>
+              <div class="stage-actions"><button type="button" id="inventario-reponer">Reponer existencias</button></div>
+              <p id="inventario-estado" class="mini-status" aria-live="polite"></p>
+            </div>
           </article>
-          <article class="reveal">
+          <article class="svc reveal">
             <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 10h4l4 3v3h-8" /><circle cx="7" cy="17.5" r="2" /><circle cx="18" cy="17.5" r="2" /></svg></span>
             <h3>Despachos</h3>
             <p>Coordinación de entregas y seguimiento de la operación.</p>
+            <dl class="svc-facts">
+              <div><dt>Qué hace</dt><dd>Sigue cada entrega desde la bodega hasta la faena, con puntos de control.</dd></div>
+              <div class="gain"><dt>Con la migración</dt><dd>Opera 24/7: si cae una zona, la réplica lo recupera con una meta de 60 minutos.</dd></div>
+            </dl>
+            <div class="mini">
+              <svg class="road" viewBox="0 0 300 130" role="img" aria-label="Ruta del despacho desde la bodega hasta la faena con un control intermedio">
+                <path id="despacho-ruta" d="M28 104C80 104 90 40 150 56S230 110 272 38" />
+                <circle class="stop" r="9" /><circle class="stop" r="9" /><circle class="stop" r="9" />
+                <text x="28" y="124" text-anchor="middle">Bodega</text>
+                <text x="150" y="30" text-anchor="middle">Control</text>
+                <text x="272" y="22" text-anchor="middle">Faena</text>
+                <g id="despacho-camion"><rect x="-13" y="-9" width="17" height="12" rx="2" /><path d="M4-5h7l4 4v4H4Z" /><circle cx="-6" cy="5" r="3" /><circle cx="9" cy="5" r="3" /></g>
+              </svg>
+              <div class="stage-actions"><button type="button" id="despacho-seguir">Seguir un despacho</button></div>
+              <p id="despacho-estado" class="mini-status" aria-live="polite"></p>
+            </div>
           </article>
         </div>
       </section>
 
       <section id="arquitectura" class="section" aria-labelledby="titulo-arquitectura">
         <h2 id="titulo-arquitectura">Arquitectura propuesta</h2>
-        <p class="lead">Ruta del usuario hasta el ERP dentro de una red privada. Monolito en VM para conservar el acoplamiento con Windows y SQL Server.</p>
-        <ol class="flow" aria-label="Recorrido de una solicitud">
-          <li class="reveal">Sede</li>
-          <li class="reveal">DNS corporativo</li>
-          <li class="reveal">VPN IPsec</li>
-          <li class="reveal">ERP en EC2</li>
-          <li class="reveal">SQL Server</li>
-          <li class="reveal">Respuesta a la sede</li>
-        </ol>
+        <p class="lead">Ruta del usuario hasta el ERP dentro de una red privada. Monolito en VM para conservar el acoplamiento con Windows y SQL Server. Pulsa cualquier pieza para ver qué es y quién la administra.</p>
+        <div id="arch" class="arch">
+          <div class="arch-toolbar">
+            <button type="button" id="arch-play" class="button dark" aria-pressed="false">Reproducir recorrido</button>
+            <div class="arch-nav">
+              <button type="button" id="arch-prev" aria-label="Paso anterior">‹</button>
+              <button type="button" id="arch-next" aria-label="Paso siguiente">›</button>
+            </div>
+            <fieldset class="seg">
+              <legend>Ver como</legend>
+              <label><input type="radio" name="arch-opcion" value="A" checked /> Opción A · réplica</label>
+              <label><input type="radio" name="arch-opcion" value="B" /> Opción B · respaldo</label>
+            </fieldset>
+          </div>
+          <ol class="arch-steps" aria-label="Recorrido de una solicitud">
+            <li><button type="button" data-arch-step="0">Sede</button></li>
+            <li><button type="button" data-arch-step="1">DNS corporativo</button></li>
+            <li><button type="button" data-arch-step="2">VPN IPsec</button></li>
+            <li><button type="button" data-arch-step="3">ERP en EC2</button></li>
+            <li><button type="button" data-arch-step="4">SQL Server</button></li>
+            <li><button type="button" data-arch-step="5">Respuesta a la sede</button></li>
+          </ol>
+          <div class="arch-stage">
+            <div class="scroll-x"><svg id="arch-svg" viewBox="0 0 900 450" data-option="A" role="group" aria-label="Diagrama de la arquitectura en AWS São Paulo">
+              <rect class="region" x="470" y="22" width="412" height="418" rx="24" />
+              <text class="region-label" x="490" y="50">AWS São Paulo · sa-east-1</text>
+              <text class="vpc-label" x="866" y="50" text-anchor="end">VPC privada</text>
+              <rect class="zone zone-a" x="492" y="66" width="368" height="150" rx="16" />
+              <text class="zone-label" x="508" y="88">Zona de disponibilidad a</text>
+              <rect class="zone zone-b" x="492" y="232" width="368" height="118" rx="16" />
+              <text class="zone-label" x="508" y="254">Zona de disponibilidad b</text>
+              <path class="link-dash backup" d="M745 198C772 262 782 330 782 370" />
+              <path class="link-dash repl" d="M629 192C629 220 629 240 629 270" />
+              <path class="link-dash disk" d="M770 161H782" />
+              <text class="note-svg link-label" x="640" y="228">logs a la réplica</text>
+              <text class="note-svg link-label" x="792" y="292">respaldo</text><text class="note-svg link-label" x="792" y="308">diario a S3</text>
+              <text class="note-svg link-label" x="183" y="290" text-anchor="middle">busca el ERP</text>
+              <text class="note-svg link-label" x="350" y="290" text-anchor="middle">entra al túnel</text>
+              <text class="note-svg link-label tunnel-label" x="388" y="200" text-anchor="middle">túnel IPsec cifrado</text>
+              <text class="note-svg link-label" x="704" y="207" text-anchor="middle">consulta y guarda</text>
+              <text class="note-svg link-label" x="818" y="198" text-anchor="middle">disco cifrado</text>
+              <text class="note-svg tunnel-label" x="270" y="335" text-anchor="middle">Nada del ERP se expone a internet</text>
+              <path id="arch-path" class="main-path" d="M90 240H425C505 240 545 161 629 161H728" />
+              <g class="anode sede" data-node="sede" tabindex="0" role="button" aria-label="Sede LogiNorte"><rect x="40" y="212" width="100" height="56" rx="14" /><text x="90" y="238" text-anchor="middle">Sede</text><text class="sub" x="90" y="255" text-anchor="middle">400 usuarios</text></g>
+              <g class="anode" data-node="dns" tabindex="0" role="button" aria-label="DNS corporativo"><rect x="227" y="215" width="96" height="50" rx="12" /><text x="275" y="236" text-anchor="middle">DNS</text><text class="sub" x="275" y="252" text-anchor="middle">corporativo</text></g>
+              <g class="anode gate" data-node="vpn" tabindex="0" role="button" aria-label="VPN IPsec"><rect x="377" y="215" width="96" height="50" rx="12" /><text x="425" y="236" text-anchor="middle">VPN</text><text class="sub" x="425" y="252" text-anchor="middle">IPsec</text></g>
+              <g class="anode" data-node="erp" tabindex="0" role="button" aria-label="ERP Windows en EC2"><rect x="577" y="132" width="104" height="58" rx="12" /><text x="629" y="156" text-anchor="middle">ERP</text><text class="sub" x="629" y="173" text-anchor="middle">EC2 Windows</text></g>
+              <g class="anode" data-node="sql" tabindex="0" role="button" aria-label="SQL Server local"><rect x="686" y="132" width="84" height="58" rx="12" /><text x="728" y="156" text-anchor="middle">SQL</text><text class="sub" x="728" y="173" text-anchor="middle">Server</text></g>
+              <g class="anode small" data-node="ebs" tabindex="0" role="button" aria-label="Disco gp3 de 500 GB"><rect x="782" y="138" width="72" height="46" rx="10" /><text x="818" y="158" text-anchor="middle">gp3</text><text class="sub" x="818" y="174" text-anchor="middle">500 GB</text></g>
+              <g class="anode replica-node" data-node="replica" tabindex="0" role="button" aria-label="Réplica en la zona b"><rect x="571" y="270" width="116" height="62" rx="12" /><text x="629" y="296" text-anchor="middle">Réplica</text><text class="sub rep-sub" x="629" y="314" text-anchor="middle">ERP + SQL</text></g>
+              <g class="anode small" data-node="iam" tabindex="0" role="button" aria-label="IAM con MFA"><rect x="504" y="370" width="82" height="52" rx="10" /><text x="545" y="392" text-anchor="middle">IAM</text><text class="sub" x="545" y="408" text-anchor="middle">+ MFA</text></g>
+              <g class="anode small" data-node="cw" tabindex="0" role="button" aria-label="Amazon CloudWatch"><rect x="610" y="370" width="100" height="52" rx="10" /><text x="660" y="392" text-anchor="middle">CloudWatch</text><text class="sub" x="660" y="408" text-anchor="middle">alarmas</text></g>
+              <g class="anode small" data-node="s3" tabindex="0" role="button" aria-label="Amazon S3 con respaldos"><rect x="738" y="370" width="88" height="52" rx="10" /><text x="782" y="392" text-anchor="middle">S3</text><text class="sub" x="782" y="408" text-anchor="middle">respaldos</text></g>
+              <g id="arch-packet" class="packet-g"><circle r="16" class="halo" /><circle r="8" class="dot" /></g>
+            </svg></div>
+            <aside class="arch-detail" aria-live="polite">
+              <p id="arch-detail-model" class="badge"></p>
+              <h3 id="arch-detail-title"></h3>
+              <p id="arch-detail-text"></p>
+              <dl class="split">
+                <div><dt>Lo administra AWS</dt><dd id="arch-detail-aws"></dd></div>
+                <div class="own"><dt>Lo administra LogiNorte</dt><dd id="arch-detail-own"></dd></div>
+              </dl>
+              <ul id="arch-detail-chips" class="chips"></ul>
+            </aside>
+          </div>
+          <p id="arch-caption" class="arch-caption" aria-live="polite"></p>
+          <p id="arch-option-note" class="arch-option-note"></p>
+        </div>
         <div class="spec reveal">
           <article><h3>Región</h3><p>São Paulo (sa-east-1) con dos subredes privadas en zonas de disponibilidad distintas.</p></article>
           <article><h3>Cómputo</h3><p>EC2 m6i.xlarge con 4 vCPU, 16 GiB y disco gp3 de 500 GB por VM.</p></article>
@@ -109,7 +274,32 @@
 
       <section id="costos" class="section" aria-labelledby="titulo-costos">
         <h2 id="titulo-costos">Costos y presupuesto</h2>
-        <p class="lead">Cotizaciones de AWS Pricing Calculator. Elige una opción y los meses de peak para proyectar el costo anual.</p>
+        <p class="lead">Cotizaciones de AWS Pricing Calculator, desglosadas por servicio. Cambia de opción y de escenario para ver en qué se va cada dólar.</p>
+        <div id="cost-explorer" class="cost-explorer reveal">
+          <div class="cost-controls">
+            <fieldset class="seg"><legend>Opción</legend>
+              <label><input type="radio" name="cx-opcion" value="A" checked /> A · activa + réplica</label>
+              <label><input type="radio" name="cx-opcion" value="B" /> B · una VM + respaldo</label>
+            </fieldset>
+            <fieldset class="seg"><legend>Escenario</legend>
+              <label><input type="radio" name="cx-escenario" value="normal" checked /> Normal</label>
+              <label><input type="radio" name="cx-escenario" value="peak" /> Peak</label>
+            </fieldset>
+          </div>
+          <div class="cost-total">
+            <p class="cost-total-label">Total mensual</p>
+            <p id="cx-total" class="cost-total-value">USD 0</p>
+            <p id="cx-delta" class="cost-delta"></p>
+          </div>
+          <div class="stack" id="cx-stack" role="img" aria-label="Composición del costo mensual"></div>
+          <ul id="cx-rows" class="cx-rows"></ul>
+          <div class="budget-line">
+            <p>Presupuesto mensual USD 3.500</p>
+            <div class="budget-track" aria-hidden="true"><span id="cx-budget-fill"></span></div>
+            <p id="cx-budget-text" aria-live="polite"></p>
+          </div>
+        </div>
+
         <div class="costs">
           <div class="table-wrap reveal">
             <table>
@@ -120,6 +310,9 @@
                 <tr><th scope="row">B · Una VM y restauración desde respaldo</th><td>924,99</td><td>969,99</td></tr>
               </tbody>
             </table>
+            <h3 class="alt-title">Otras alternativas evaluadas</h3>
+            <ul id="alt-list" class="alt-list"></ul>
+            <p class="foot-note">Las alternativas son modelos complementarios de catálogo, no cotizaciones de Calculator.</p>
           </div>
           <form id="calculadora" class="calculator reveal" aria-labelledby="titulo-calculadora">
             <h3 id="titulo-calculadora">Proyección anual</h3>
@@ -130,6 +323,7 @@
             </fieldset>
             <label for="meses-peak">Meses de peak: <strong id="meses-peak-valor">3 meses</strong></label>
             <input id="meses-peak" type="range" min="0" max="12" step="1" value="3" />
+            <div id="year-bars" class="year-bars" aria-hidden="true"></div>
             <p class="result">Costo anual <output id="resultado-costo" for="meses-peak">USD 20.704,08</output></p>
             <div class="meter" aria-hidden="true"><span id="barra-presupuesto"></span></div>
             <p id="uso-presupuesto" class="note" aria-live="polite"></p>
@@ -139,19 +333,171 @@
 
       <section id="continuidad" class="section" aria-labelledby="titulo-continuidad">
         <h2 id="titulo-continuidad">Recuperación ante la caída de una zona</h2>
-        <p class="lead">Se mantiene un único nodo con escritura. Se mide el tiempo de recuperación y la pérdida de cambios.</p>
-        <ol class="steps">
-          <li class="reveal">Aislar el nodo anterior</li>
-          <li class="reveal">Aplicar logs recuperables</li>
-          <li class="reveal">Promover la réplica</li>
-          <li class="reveal">Actualizar el alias DNS</li>
-          <li class="reveal">Validar un despacho</li>
-        </ol>
+        <p class="lead">Si una zona de AWS dejara de funcionar, el ERP vuelve en otra zona con cinco pasos que ejecuta el equipo de turno. Pulsa la simulación o elige un paso y te explicamos qué hace y por qué importa.</p>
+        <div id="recovery" class="recovery">
+          <div class="arch-toolbar">
+            <button type="button" id="rec-play" class="button dark" aria-pressed="false">Simular caída de la zona a</button>
+            <button type="button" id="rec-reset" class="ghost-dark">Reiniciar</button>
+            <p id="rec-status" class="rec-status" aria-live="polite"></p>
+          </div>
+          <ol class="rec-steps" aria-label="Pasos de la recuperación">
+            <li><button type="button" data-rec-step="1"><b>1</b>Aislar el nodo anterior</button></li>
+            <li><button type="button" data-rec-step="2"><b>2</b>Aplicar logs recuperables</button></li>
+            <li><button type="button" data-rec-step="3"><b>3</b>Promover la réplica</button></li>
+            <li><button type="button" data-rec-step="4"><b>4</b>Actualizar el alias DNS</button></li>
+            <li><button type="button" data-rec-step="5"><b>5</b>Validar un despacho</button></li>
+          </ol>
+          <div class="rec-stage">
+            <div class="scroll-x"><svg id="rec-svg" viewBox="0 0 920 380" role="img" aria-label="Simulación de la caída de la zona a y la promoción de la réplica en la zona b" data-step="0">
+              <g class="users"><rect x="20" y="150" width="96" height="62" rx="14" /><text x="68" y="177" text-anchor="middle">Sede</text><text class="sub" x="68" y="195" text-anchor="middle">400 usuarios</text></g>
+              <g class="dns"><rect x="190" y="150" width="130" height="62" rx="14" /><text x="255" y="177" text-anchor="middle">Alias del ERP</text><text class="sub" x="255" y="195" text-anchor="middle">DNS corporativo</text></g>
+              <path class="wire" d="M116 181H190" />
+              <path class="alias alias-a" d="M320 181H404" />
+              <path class="alias alias-b" pathLength="1" d="M255 150V14H645V175H684" />
+              <g class="zone-g zone-a">
+                <rect class="zone-box" x="380" y="30" width="250" height="320" rx="18" />
+                <text class="zone-title" x="400" y="58">Zona a</text>
+                <rect class="vm" x="404" y="110" width="202" height="130" rx="14" />
+                <text class="vm-title" x="505" y="148" text-anchor="middle">ERP + SQL Server</text>
+                <text class="role role-active" x="505" y="170" text-anchor="middle">Principal</text>
+                <text class="role role-down" x="505" y="170" text-anchor="middle">Caída</text>
+                <g class="lock"><rect x="486" y="202" width="38" height="28" rx="6" /><path d="M493 202v-8a12 12 0 0 1 24 0v8" /></g>
+                <g class="cross"><circle cx="584" cy="130" r="15" /><path d="M577 123l14 14M591 123l-14 14" /></g>
+              </g>
+              <g class="zone-g zone-b">
+                <rect class="zone-box" x="660" y="30" width="250" height="320" rx="18" />
+                <text class="zone-title" x="680" y="58">Zona b</text>
+                <rect class="vm" x="684" y="110" width="202" height="130" rx="14" />
+                <text class="vm-title" x="785" y="148" text-anchor="middle">ERP + SQL Server</text>
+                <text class="role role-replica" x="785" y="172" text-anchor="middle">Réplica</text>
+                <text class="role role-primary" x="785" y="172" text-anchor="middle">Principal</text>
+                <g class="logs"><rect x="660" y="198" width="24" height="14" rx="3" /><rect x="660" y="198" width="24" height="14" rx="3" /><rect x="660" y="198" width="24" height="14" rx="3" /></g>
+                <g class="pencil"><path d="M770 205l30-30 12 12-30 30-16 4Z" /></g>
+                <g class="checks">
+                  <text x="684" y="282">✓ Despacho de prueba creado</text>
+                  <text x="684" y="304">✓ Confirmado desde la sede</text>
+                  <text x="684" y="326">✓ ERP operativo en la zona b</text>
+                </g>
+              </g>
+              <text class="gone-label" x="505" y="268" text-anchor="middle">Sin escritura</text>
+            </svg></div>
+            <aside class="arch-detail rec-detail" aria-live="polite">
+              <p class="badge" id="rec-badge">RTO 60 min · RPO 15 min</p>
+              <h3 id="rec-title"></h3>
+              <p id="rec-what"></p>
+              <p class="why"><b>Por qué importa:</b> <span id="rec-why"></span></p>
+              <p class="see"><b>Qué ves en el dibujo:</b> <span id="rec-see"></span></p>
+            </aside>
+          </div>
+          <dl class="rec-kpis">
+            <div><dt>RTO · cuánto tardamos en volver</dt><dd>60 min</dd><p>Se cuenta desde la caída hasta un despacho válido en la zona b, no hasta que la máquina enciende.</p></div>
+            <div><dt>RPO · cuánto trabajo se puede perder</dt><dd>15 min</dd><p>Los últimos cambios que no alcanzaron a copiarse. Los logs salen cada 5 minutos como punto de partida y el piloto lo mide.</p></div>
+            <div><dt>Escritores a la vez</dt><dd>1</dd><p>Un único nodo con escritura: nunca se mezclan datos entre zonas.</p></div>
+          </dl>
+          <h3 class="gloss-title">Palabras clave, en simple</h3>
+          <dl class="glossary">
+            <div><dt>Zona de disponibilidad</dt><dd>Un grupo de centros de datos independiente dentro de la región. Una puede caer sin arrastrar a la otra.</dd></div>
+            <div><dt>Réplica</dt><dd>Una copia de la máquina del ERP, mantenida al día con los logs y lista en otra zona.</dd></div>
+            <div><dt>Log</dt><dd>El registro de cada cambio en la base de datos. Aplicarlos en la réplica es lo que evita empezar de cero.</dd></div>
+            <div><dt>Alias DNS</dt><dd>El nombre con que los usuarios encuentran el ERP. Se apunta a otra máquina sin tocar sus equipos.</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section id="riesgos" class="section" aria-labelledby="titulo-riesgos">
+        <h2 id="titulo-riesgos">Riesgos identificados y cómo se controlan</h2>
+        <p class="lead">Seis riesgos, cada uno con un control definido y una forma concreta de comprobarlo antes de pasar a producción.</p>
+        <div class="risk-grid">
+          <article class="risk reveal"><p class="tag">Técnico</p><h3>El ERP no funciona igual o se pierden datos</h3><p class="ctl"><b>Control:</b> piloto con datos ficticios, conciliación contra el origen y ensayo de restauración.</p><p class="chk"><b>Se comprueba:</b> restaurando una copia y comparando con el origen.</p></article>
+          <article class="risk reveal"><p class="tag">Costo</p><h3>La cuenta supera lo previsto</h3><p class="ctl"><b>Control:</b> confirmar edición y licencias de SQL Server y medir tráfico y almacenamiento reales.</p><p class="chk"><b>Se comprueba:</b> con CloudWatch y la proyección anual, hoy en 49,3 % del presupuesto.</p></article>
+          <article class="risk reveal"><p class="tag">Proveedor</p><h3>Dependencia de AWS</h3><p class="ctl"><b>Control:</b> conservar copias SQL nativas, instaladores y scripts fuera de la plataforma.</p><p class="chk"><b>Se comprueba:</b> restaurando una copia nativa en otro entorno.</p></article>
+          <article class="risk reveal"><p class="tag">Rendimiento</p><h3>Saturación en hora punta</h3><p class="ctl"><b>Control:</b> probar 80 y 160 sesiones. Si hay saturación sostenida, subir el tamaño en ambos nodos y recotizar.</p><p class="chk"><b>Se comprueba:</b> en el piloto, con operaciones representativas.</p></article>
+          <article class="risk reveal"><p class="tag">Latencia</p><h3>Distancia desde Chile a São Paulo</h3><p class="ctl"><b>Control:</b> medir la latencia real. Santiago con Virginia queda evaluada como alternativa.</p><p class="chk"><b>Se comprueba:</b> con la latencia del ERP medida en CloudWatch.</p></article>
+          <article class="risk reveal"><p class="tag">Normativa</p><h3>Datos personales enviados a Brasil</h3><p class="ctl"><b>Control:</b> evaluar la Ley 19.628 y la 21.719, vigente desde el 1 de diciembre de 2026, y las garantías de transferencia.</p><p class="chk"><b>Se comprueba:</b> con una revisión antes de producción.</p></article>
+        </div>
+      </section>
+
+      <section id="decision" class="section" aria-labelledby="titulo-decision">
+        <h2 id="titulo-decision">La decisión que le pedimos</h2>
+        <div class="decision reveal">
+          <div class="decision-main">
+            <p class="badge-on-dark">Recomendación</p>
+            <h3>Aprobar un piloto de la opción A</h3>
+            <p>La réplica en otra zona permite recuperar el ERP sin reconstruir la máquina durante el incidente. El corte a producción se aprueba solo después de confirmar compatibilidad, licencias y recuperación en el piloto.</p>
+            <p class="price">USD 1.713,09 <small>al mes · USD 1.762,09 en peak</small></p>
+            <p class="alt-opt">Si prefiere gastar menos, la opción B cuesta USD 924,99 al mes (46 % menos) y restaura desde respaldo después de la falla, con una recuperación más lenta.</p>
+            <button type="button" class="button" id="abrir-contacto" aria-expanded="false" aria-controls="panel-contacto">Conversar la propuesta</button>
+          </div>
+          <div class="pilot">
+            <h4>Qué valida el piloto</h4>
+            <ul>
+              <li>Compatibilidad del ERP y de SQL Server en AWS</li>
+              <li>Edición y licencias de SQL Server</li>
+              <li>Carga de 80 y 160 sesiones</li>
+              <li>Latencia desde la sede</li>
+              <li>Cifrado y restauración de una copia</li>
+              <li>RTO y RPO medidos en un ensayo real</li>
+            </ul>
+          </div>
+        </div>
+        <div id="panel-contacto" class="cpanel" aria-labelledby="titulo-form">
+          <div class="cpanel-inner">
+            <div class="cform-wrap">
+              <form id="form-contacto" class="cform" novalidate>
+                <div class="cform-head">
+                  <h3 id="titulo-form">Conversemos la propuesta</h3>
+                  <p>Cuéntanos quién eres y qué te interesa. Te respondemos para coordinar el piloto.</p>
+                </div>
+                <div class="field"><label for="c-nombre">Nombre y apellido</label><input id="c-nombre" name="nombre" type="text" autocomplete="name" required /><p class="err" id="e-nombre" role="alert"></p></div>
+                <div class="field"><label for="c-cargo">Cargo</label><input id="c-cargo" name="cargo" type="text" autocomplete="organization-title" placeholder="Por ejemplo, gerente de operaciones" /></div>
+                <div class="field"><label for="c-correo">Correo de contacto</label><input id="c-correo" name="correo" type="email" autocomplete="email" required /><p class="err" id="e-correo" role="alert"></p></div>
+                <div class="field"><label for="c-tel">Teléfono <span class="opt">(opcional)</span></label><input id="c-tel" name="telefono" type="tel" autocomplete="tel" /></div>
+                <div class="field full"><label for="c-interes">Qué te interesa</label>
+                  <select id="c-interes" name="interes">
+                    <option>Aprobar el piloto de la opción A</option>
+                    <option>Evaluar la opción B, más económica</option>
+                    <option>Resolver dudas técnicas o de costos</option>
+                    <option>Agendar una reunión con la gerencia</option>
+                  </select>
+                </div>
+                <div class="field full"><label for="c-msg">Mensaje <span class="opt">(opcional)</span></label><textarea id="c-msg" name="mensaje" rows="4"></textarea></div>
+                <div class="cform-foot">
+                  <button type="submit" class="button dark" id="c-enviar">Enviar solicitud</button>
+                  <button type="button" class="ghost-dark" id="c-cerrar">Cerrar</button>
+                  <p class="demo-note">Formulario de demostración: no se envía ningún dato. También puedes escribir a <a href="mailto:wolarte@utem.cl">wolarte@utem.cl</a>.</p>
+                </div>
+              </form>
+              <div id="c-ok" class="cok" hidden tabindex="-1">
+                <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" /><path d="M20 33l9 9 16-18" /></svg>
+                <h3>Solicitud enviada</h3>
+                <p id="c-ok-text"></p>
+                <dl id="c-ok-resumen" class="resumen"></dl>
+                <p class="demo-note">Simulación: este formulario no envía datos a ningún servidor.</p>
+                <button type="button" class="ghost-dark" id="c-otra">Enviar otra consulta</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="migr" class="migr reveal">
+          <h3>Ruta de migración en cinco etapas</h3>
+          <ol class="migr-steps" aria-label="Etapas de la migración">
+            <li><button type="button" data-migr="0"><b>1</b>Inventario y licencias</button></li>
+            <li><button type="button" data-migr="1"><b>2</b>Piloto compatible</button></li>
+            <li><button type="button" data-migr="2"><b>3</b>Congelar escrituras</button></li>
+            <li><button type="button" data-migr="3"><b>4</b>Restaurar y conciliar</button></li>
+            <li><button type="button" data-migr="4"><b>5</b>Cambiar alias DNS</button></li>
+          </ol>
+          <div class="migr-track" aria-hidden="true"><span id="migr-fill"></span></div>
+          <div class="migr-detail" aria-live="polite">
+            <p id="migr-what"></p>
+            <p class="chk-ok"><b>Listo cuando:</b> <span id="migr-ok"></span></p>
+          </div>
+        </div>
       </section>
 
       <section id="contacto" class="contact" aria-labelledby="titulo-contacto">
         <h2 id="titulo-contacto">Contacto</h2>
-        <p>Para consultas sobre la migración de su ERP, escriba a <a href="mailto:contacto@loginorte.example">contacto@loginorte.example</a>. Atención de lunes a viernes en horario laboral; la operación continúa 24/7.</p>
+        <p>Para conversar esta propuesta o coordinar el piloto, escriba a <a href="mailto:wolarte@utem.cl">wolarte@utem.cl</a>. Atención de lunes a viernes en horario laboral; la operación de LogiNorte continúa 24/7.</p>
         <p>Proyecto académico de INFO8002, sección 303. Docente: Héctor Cifuentes.</p>
         <p>Equipo: Walter Olarte, Javier Flores y Alfredo Lobos.</p>
       </section>
