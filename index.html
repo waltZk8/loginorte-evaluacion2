@@ -74,9 +74,9 @@
         <p class="lead">Cuatro razones, cada una con la cifra que la respalda. Todas salen de la propuesta técnica y de las cotizaciones de AWS Pricing Calculator.</p>
         <div class="benefits">
           <article class="benefit reveal">
-            <svg class="viz" viewBox="0 0 240 110" role="img" aria-label="El mismo ERP se traslada de la sede a AWS sin cambios">
-              <rect class="b-box" x="8" y="22" width="84" height="66" rx="12" /><text x="50" y="102" text-anchor="middle">Hoy</text>
-              <rect class="b-box aws" x="148" y="22" width="84" height="66" rx="12" /><text x="190" y="102" text-anchor="middle">AWS</text>
+            <svg class="viz" viewBox="0 0 240 128" role="img" aria-label="El mismo ERP se traslada de la sede a AWS sin cambios">
+              <rect class="b-box" x="8" y="22" width="84" height="66" rx="12" /><text x="50" y="112" text-anchor="middle">Hoy</text>
+              <rect class="b-box aws" x="148" y="22" width="84" height="66" rx="12" /><text x="190" y="112" text-anchor="middle">AWS</text>
               <path class="b-line" d="M96 55H144" />
               <g class="moving-erp"><rect x="14" y="36" width="72" height="38" rx="8" /><text x="50" y="52" text-anchor="middle">ERP</text><text x="50" y="66" text-anchor="middle" class="s">+ SQL</text></g>
             </svg>
@@ -85,34 +85,34 @@
             <ul class="proof"><li>Monolito en VM</li><li>Windows y SQL Server intactos</li></ul>
           </article>
           <article class="benefit reveal">
-            <svg class="viz" viewBox="0 0 240 110" role="img" aria-label="El costo mensual usa 48,9 por ciento del presupuesto">
-              <circle class="ring-bg" cx="52" cy="55" r="38" />
-              <circle class="ring-fg" cx="52" cy="55" r="38" pathLength="100" />
-              <text x="52" y="62" text-anchor="middle" class="big">49 %</text>
-              <text x="106" y="50" class="s2">USD 1.713,09</text>
-              <text x="106" y="68" class="s">de USD 3.500 al mes</text>
+            <svg class="viz" viewBox="0 0 240 128" role="img" aria-label="El costo mensual usa 48,9 por ciento del presupuesto">
+              <circle class="ring-bg" cx="52" cy="62" r="38" />
+              <circle class="ring-fg" cx="52" cy="62" r="38" pathLength="100" />
+              <text x="52" y="69" text-anchor="middle" class="big">49 %</text>
+              <text x="102" y="56" class="s2">USD 1.713,09</text>
+              <text x="102" y="74" class="s">de USD 3.500 al mes</text>
             </svg>
             <h3>Usa menos de la mitad del presupuesto</h3>
             <p>La opción recomendada cuesta USD 1.713,09 al mes y USD 1.762,09 en peak. Sobran USD 1.786,91 al mes para crecer o absorber imprevistos.</p>
             <ul class="proof"><li>USD 20.704,08 al año</li><li>49,3 % de USD 42.000</li></ul>
           </article>
           <article class="benefit reveal">
-            <svg class="viz" viewBox="0 0 240 110" role="img" aria-label="Si una zona cae, la otra toma el servicio">
+            <svg class="viz" viewBox="0 0 240 128" role="img" aria-label="Si una zona cae, la otra toma el servicio">
               <rect class="zA" x="10" y="20" width="100" height="62" rx="12" /><text x="60" y="56" text-anchor="middle">Zona a</text>
               <rect class="zB" x="130" y="20" width="100" height="62" rx="12" /><text x="180" y="56" text-anchor="middle">Zona b</text>
-              <text x="120" y="102" text-anchor="middle" class="s">Meta de recuperación: 60 min</text>
+              <text x="120" y="112" text-anchor="middle" class="s">Meta de recuperación: 60 min</text>
             </svg>
             <h3>Si una zona cae, el ERP sigue</h3>
             <p>Una réplica lista en otra zona de disponibilidad toma el servicio con un procedimiento de cinco pasos que se ensaya antes de producción.</p>
             <ul class="proof"><li>RTO 60 min</li><li>RPO 15 min</li><li>Meta 99,5 %</li></ul>
           </article>
           <article class="benefit reveal">
-            <svg class="viz" viewBox="0 0 240 110" role="img" aria-label="Los datos viajan cifrados por un túnel privado hacia AWS">
+            <svg class="viz" viewBox="0 0 240 128" role="img" aria-label="Los datos viajan cifrados por un túnel privado hacia AWS">
               <rect class="b-box" x="8" y="26" width="64" height="52" rx="12" /><text x="40" y="57" text-anchor="middle">Sede</text>
               <rect class="b-box aws" x="168" y="26" width="64" height="52" rx="12" /><text x="200" y="57" text-anchor="middle">AWS</text>
               <path class="tunnel" d="M76 52H164" />
               <g class="lock2"><rect x="108" y="44" width="24" height="18" rx="4" /><path d="M113 44v-5a7 7 0 0 1 14 0v5" /></g>
-              <text x="120" y="98" text-anchor="middle" class="s">VPN IPsec · sin exponer a internet</text>
+              <text x="120" y="112" text-anchor="middle" class="s">VPN IPsec · sin exponer a internet</text>
             </svg>
             <h3>Datos confidenciales protegidos</h3>
             <p>Pedidos, inventario y despachos viajan por un túnel cifrado y se guardan en discos cifrados. Cada persona accede con MFA y solo a lo que necesita.</p>
@@ -426,7 +426,7 @@
             <p>La réplica en otra zona permite recuperar el ERP sin reconstruir la máquina durante el incidente. El corte a producción se aprueba solo después de confirmar compatibilidad, licencias y recuperación en el piloto.</p>
             <p class="price">USD 1.713,09 <small>al mes · USD 1.762,09 en peak</small></p>
             <p class="alt-opt">Si prefiere gastar menos, la opción B cuesta USD 924,99 al mes (46 % menos) y restaura desde respaldo después de la falla, con una recuperación más lenta.</p>
-            <a class="button" href="mailto:wolarte@utem.cl?subject=Propuesta%20de%20migraci%C3%B3n%20del%20ERP%20de%20LogiNorte">Conversar la propuesta</a>
+            <button type="button" class="button" id="abrir-contacto" aria-expanded="false" aria-controls="panel-contacto">Conversar la propuesta</button>
           </div>
           <div class="pilot">
             <h4>Qué valida el piloto</h4>
@@ -438,6 +438,44 @@
               <li>Cifrado y restauración de una copia</li>
               <li>RTO y RPO medidos en un ensayo real</li>
             </ul>
+          </div>
+        </div>
+        <div id="panel-contacto" class="cpanel" aria-labelledby="titulo-form">
+          <div class="cpanel-inner">
+            <div class="cform-wrap">
+              <form id="form-contacto" class="cform" novalidate>
+                <div class="cform-head">
+                  <h3 id="titulo-form">Conversemos la propuesta</h3>
+                  <p>Cuéntanos quién eres y qué te interesa. Te respondemos para coordinar el piloto.</p>
+                </div>
+                <div class="field"><label for="c-nombre">Nombre y apellido</label><input id="c-nombre" name="nombre" type="text" autocomplete="name" required /><p class="err" id="e-nombre" role="alert"></p></div>
+                <div class="field"><label for="c-cargo">Cargo</label><input id="c-cargo" name="cargo" type="text" autocomplete="organization-title" placeholder="Por ejemplo, gerente de operaciones" /></div>
+                <div class="field"><label for="c-correo">Correo de contacto</label><input id="c-correo" name="correo" type="email" autocomplete="email" required /><p class="err" id="e-correo" role="alert"></p></div>
+                <div class="field"><label for="c-tel">Teléfono <span class="opt">(opcional)</span></label><input id="c-tel" name="telefono" type="tel" autocomplete="tel" /></div>
+                <div class="field full"><label for="c-interes">Qué te interesa</label>
+                  <select id="c-interes" name="interes">
+                    <option>Aprobar el piloto de la opción A</option>
+                    <option>Evaluar la opción B, más económica</option>
+                    <option>Resolver dudas técnicas o de costos</option>
+                    <option>Agendar una reunión con la gerencia</option>
+                  </select>
+                </div>
+                <div class="field full"><label for="c-msg">Mensaje <span class="opt">(opcional)</span></label><textarea id="c-msg" name="mensaje" rows="4"></textarea></div>
+                <div class="cform-foot">
+                  <button type="submit" class="button dark" id="c-enviar">Enviar solicitud</button>
+                  <button type="button" class="ghost-dark" id="c-cerrar">Cerrar</button>
+                  <p class="demo-note">Formulario de demostración: no se envía ningún dato. También puedes escribir a <a href="mailto:wolarte@utem.cl">wolarte@utem.cl</a>.</p>
+                </div>
+              </form>
+              <div id="c-ok" class="cok" hidden tabindex="-1">
+                <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" /><path d="M20 33l9 9 16-18" /></svg>
+                <h3>Solicitud enviada</h3>
+                <p id="c-ok-text"></p>
+                <dl id="c-ok-resumen" class="resumen"></dl>
+                <p class="demo-note">Simulación: este formulario no envía datos a ningún servidor.</p>
+                <button type="button" class="ghost-dark" id="c-otra">Enviar otra consulta</button>
+              </div>
+            </div>
           </div>
         </div>
         <div id="migr" class="migr reveal">
