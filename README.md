@@ -1,6 +1,6 @@
 # LogiNorte
 
-Base de desarrollo para INFO8002, Evaluación 2. Landing del caso 9 (migración del ERP de LogiNorte a AWS) con calculadora de costos, Docker, CI y despliegue en Vercel. El equipo tiene tres integrantes. Consulta [las tareas del equipo](docs/PLAN_EQUIPO.md) y [el guion de la demostración](docs/DEMO.md).
+Base de desarrollo para INFO8002, Evaluación 2. Landing del caso 9 (migración del ERP de LogiNorte a AWS) planteada como propuesta a la gerencia: servicios, arquitectura, calculadora de costos, plan de continuidad y formulario de contacto simulado, con Docker, CI y despliegue en Vercel. Equipo: Walter Olarte, Javier Flores y Alfredo Lobos. Consulta [las tareas del equipo](docs/PLAN_EQUIPO.md) y [el guion de la demostración](docs/DEMO.md).
 
 ## Empezar
 
@@ -22,7 +22,7 @@ Abre la dirección que muestra Vite, normalmente `http://127.0.0.1:5173`.
 npm run check
 ```
 
-Ejecuta linter, construcción, catorce pruebas (cinco de la calculadora, cinco HTTP y cuatro del verificador de despliegue) y auditoría de dependencias. Incluye `package-lock.json` en el commit cuando cambien dependencias.
+Ejecuta linter, construcción, diecisiete pruebas (ocho de la calculadora, cinco HTTP y cuatro del verificador de despliegue) y auditoría de dependencias. Incluye `package-lock.json` en el commit cuando cambien dependencias.
 
 ## Trabajar en equipo
 
@@ -62,10 +62,11 @@ La primera etapa instala dependencias y construye la página. La etapa final cop
 | --- | --- |
 | index.html | Contenido de la landing |
 | src/main.js y src/styles.css | Versión visible, comportamiento y presentación |
+| src/arch.js, recovery.js, services.js, costview.js, proposal.js, contact.js, util.js | Módulos interactivos: arquitectura, continuidad, servicios, costos, ruta de migración y formulario de contacto simulado (no envía datos) |
 | src/costs.js | Cálculo de la proyección anual con las cotizaciones de la propuesta |
 | scripts/build.mjs | Construcción y generación de la versión |
 | lib/static-server.mjs y server.mjs | Servir los archivos de producción |
-| tests/costs.test.mjs | Cinco pruebas de la calculadora contra las cifras de la propuesta |
+| tests/costs.test.mjs | Ocho pruebas de la calculadora y del desglose contra las cifras de la propuesta |
 | tests/site.test.mjs | Cinco pruebas HTTP de la versión construida |
 | vercel.json | Instalación, construcción y carpeta publicada en Vercel |
 | docs/DEMO.md | Guion y plan de contingencia de la demostración |
@@ -77,6 +78,8 @@ La primera etapa instala dependencias y construye la página. La etapa final cop
 | docs/PLAN_EQUIPO.md | Reparto sugerido, resultados y entregables |
 
 ## Pipeline
+
+Todo cambio llega a producción por el mismo camino y no hay atajos: `main` está protegido y nadie, ni el propietario, puede subir directo.
 
 ```mermaid
 flowchart LR
@@ -93,6 +96,20 @@ flowchart LR
   I --> J[HTTPS y versión visible en el pie]
   K -->|reintenta hasta ver el commit| J
 ```
+
+### Etapas y controles
+
+| Etapa | Qué ocurre | Qué la bloquea |
+| --- | --- | --- |
+| 1. Rama y PR a `develop` | Cada integrante trabaja en su rama y abre un PR | PR sin revisión |
+| 2. CI: **Calidad y pruebas** | `npm run check`: linter sin advertencias, build, 17 pruebas y `npm audit` nivel alto | Cualquier fallo en rojo |
+| 3. CI: **Construcción Docker** | Construye la imagen, comprueba que el usuario no es root, arranca el contenedor y compara la versión servida con el commit | Fallo de build, usuario root o versión distinta |
+| 4. Revisión | Aprueba otro integrante; el autor no puede aprobar su propio PR | Falta de aprobación |
+| 5. PR `develop` → `main` | Mismos checks y una aprobación (ruleset «Proteger main», sin excepciones) | Checks rojos o sin aprobación |
+| 6. Despliegue | Vercel publica `main` en producción con HTTPS administrado | Error de build en Vercel (la versión anterior sigue activa) |
+| 7. Verificación | El workflow **Verificar producción** exige HTTPS y espera a que `/version.json` muestre el commit recién fusionado | Producción sigue en otra versión: el job falla en rojo |
+
+Reversión: si una versión falla, se revierte el commit con un PR (`git revert`) por el mismo camino, o se promueve el despliegue anterior desde el panel de Vercel.
 
 Los jobs de CI son **Calidad y pruebas** y **Construcción Docker**. También se pueden lanzar a mano desde Actions → CI → Run workflow. El segundo comprueba también que el usuario del contenedor difiere de root y que la versión servida coincide con el commit.
 
@@ -136,12 +153,12 @@ Esta función requiere que el repositorio sea público o que la cuenta tenga pla
 
 ## Pendientes para la entrega
 
-> El correo `contacto@loginorte.example` de la landing usa un dominio reservado para ejemplos, porque LogiNorte es una empresa del caso de estudio. Cambiarlo si el equipo define otro canal.
+> El formulario de contacto de la landing es una demostración: valida los campos y simula el envío, pero no transmite ningún dato. El correo de contacto visible es el del equipo (wolarte@utem.cl).
 
 - [x] Conectar el repositorio en Vercel y anotar la URL pública en la sección Producción.
-- [ ] Crear el secreto `PROD_URL`.
+- [x] Crear el secreto `PROD_URL` (el workflow Verificar producción pasa en `main`).
 - [x] Activar la regla de protección de `main` (ruleset «Proteger main», activo, sin excepciones).
-- [ ] Un PR propio por integrante (ver Aportes del equipo).
+- [x] Un PR propio por integrante (ver Aportes del equipo).
 - [ ] Ensayar la demostración con cronómetro y guardar el enlace a una ejecución exitosa.
 
 El resultado de cada ejecución se consulta en Actions. La presencia del workflow por sí sola no acredita que haya pasado.
@@ -150,11 +167,13 @@ El resultado de cada ejecución se consulta en Actions. La presencia del workflo
 
 | Integrante | Área | Evidencia |
 | --- | --- | --- |
-| Walter Olarte | Base del repositorio, Vercel y accesos | Commits y PR del historial |
-| Javier Flores | Revisión y merge de PR | PR revisados en el historial |
-| Alfredo Lobos | _[completar]_ | _[completar con el enlace a su PR]_ |
+| Walter Olarte | Base del repositorio, Vercel y accesos; landing interactiva, calculadora y documentación | PR [#1](https://github.com/waltZk8/loginorte-evaluacion2/pull/1), [#5](https://github.com/waltZk8/loginorte-evaluacion2/pull/5), [#8](https://github.com/waltZk8/loginorte-evaluacion2/pull/8), [#12](https://github.com/waltZk8/loginorte-evaluacion2/pull/12), [#14](https://github.com/waltZk8/loginorte-evaluacion2/pull/14), [#16](https://github.com/waltZk8/loginorte-evaluacion2/pull/16) y [#17](https://github.com/waltZk8/loginorte-evaluacion2/pull/17) |
+| Javier Flores | Integración de landing, calculadora y pruebas a producción; revisión de PR | PR propio [#4](https://github.com/waltZk8/loginorte-evaluacion2/pull/4); aprobación del PR [#17](https://github.com/waltZk8/loginorte-evaluacion2/pull/17) |
+| Alfredo Lobos (cuenta GitHub `amayorga-pixel`) | Landing del caso 9, calculadora de costos, Vercel y guion de demo; PR de demostración | PR propios [#2](https://github.com/waltZk8/loginorte-evaluacion2/pull/2) y [#3](https://github.com/waltZk8/loginorte-evaluacion2/pull/3) |
 
-Cada integrante debe tener al menos un commit o PR propio. El historial de Git es la fuente: `git shortlog -sn --all`.
+Cada integrante tiene al menos un PR propio. El historial de Git es la fuente: `git shortlog -sn --all`.
+
+El PR #3 es un PR de demostración que se deja abierto a propósito para el ensayo en vivo. No se fusiona.
 
 ## Declaración de uso de inteligencia artificial
 
