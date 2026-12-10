@@ -1,6 +1,7 @@
 import './styles.css';
 import { initArchitecture } from './arch.js';
 import { initCostExplorer, renderYear } from './costview.js';
+import { initContact } from './contact.js';
 import { initMigration } from './proposal.js';
 import { initRecovery } from './recovery.js';
 import { initServices } from './services.js';
@@ -34,6 +35,7 @@ initArchitecture();
 initCostExplorer();
 initRecovery();
 initMigration();
+initContact();
 
 // Aparición suave de tarjetas al hacer scroll. Sin JavaScript, o con "reducir
 // movimiento" activo, todo queda visible desde el inicio (rendimiento y accesibilidad).
