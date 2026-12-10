@@ -1,4 +1,9 @@
 import './styles.css';
+import { initArchitecture } from './arch.js';
+import { initCostExplorer, renderYear } from './costview.js';
+import { initMigration } from './proposal.js';
+import { initRecovery } from './recovery.js';
+import { initServices } from './services.js';
 import { OPTIONS, annualBudgetCents, annualCostCents, budgetUsage, formatUSD } from './costs.js';
 
 document.querySelector('#version').textContent = import.meta.env.VITE_APP_VERSION;
@@ -19,10 +24,16 @@ function update() {
   result.textContent = formatUSD(annualCostCents(option, peakMonths));
   usage.textContent = `${OPTIONS[option].name}: ${(share * 100).toFixed(1).replace('.', ',')} % del presupuesto anual de ${formatUSD(annualBudgetCents())}.`;
   bar.style.inlineSize = `${Math.min(share, 1) * 100}%`;
+  renderYear(option, peakMonths);
 }
 
 form.addEventListener('input', update);
 update();
+initServices();
+initArchitecture();
+initCostExplorer();
+initRecovery();
+initMigration();
 
 // Aparición suave de tarjetas al hacer scroll. Sin JavaScript, o con "reducir
 // movimiento" activo, todo queda visible desde el inicio (rendimiento y accesibilidad).
